@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Painel Premium Afiliados | Suplemento Certo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#0f1115;
+  --card:#171a21;
+  --card2:#1f2430;
+  --green:#00e676;
+  --green2:#00c853;
+  --yellow:#ffe600;
+  --blue:#3483fa;
+  --text:#f2f2f2;
+  --muted:#9ca3af;
+  --border:#2d3340;
+  --danger:#ff4d6d;
+  --radius:16px;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:270px;
+  background:#11141b;
+  border-right:1px solid var(--border);
+  padding:30px 20px;
+  position:fixed;
+  top:0;
+  left:0;
+  bottom:0;
+  overflow:auto;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:800;
+  margin-bottom:40px;
+}
+
+.logo span{
+  color:var(--green);
+}
+
+.menu{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:var(--text);
+  background:transparent;
+  padding:14px 16px;
+  border-radius:12px;
+  transition:.2s;
+  font-weight:600;
+}
+
+.menu a:hover{
+  background:var(--card);
+  color:var(--green);
+}
+
+/* MAIN */
+
+.main{
+  margin-left:270px;
+  flex:1;
+  padding:30px;
+}
+
+/* TOPBAR */
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.search{
+  width:350px;
+  position:relative;
+}
+
+.search input{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:14px 18px;
+  border-radius:12px;
+  color:white;
+  outline:none;
+}
+
+.top-actions{
+  display:flex;
+  gap:14px;
+}
+
+.btn{
+  border:none;
+  cursor:pointer;
+  border-radius:12px;
+  padding:14px 18px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.btn-green{
+  background:linear-gradient(135deg,var(--green2),var(--green));
+  color:#000;
+}
+
+.btn-blue{
+  background:var(--blue);
+  color:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+/* DASHBOARD */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+  margin-bottom:30px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px;
+}
+
+.card small{
+  color:var(--muted);
+}
+
+.card h2{
+  margin-top:12px;
+  font-size:36px;
+}
+
+.card.green{
+  border-color:rgba(0,230,118,.3);
+}
+
+.card.blue{
+  border-color:rgba(52,131,250,.3);
+}
+
+.card.yellow{
+  border-color:rgba(255,230,0,.2);
+}
+
+.card.red{
+  border-color:rgba(255,77,109,.2);
+}
+
+/* POSTS */
+
+.section-title{
+  font-size:24px;
+  margin-bottom:20px;
+}
+
+.posts-table{
+  width:100%;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:16px;
+}
+
+.posts-table thead{
+  background:var(--card2);
+}
+
+.posts-table th{
+  text-align:left;
+  padding:18px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.posts-table td{
+  padding:18px;
+  border-top:1px solid var(--border);
+  background:var(--card);
+}
+
+.posts-table tr:hover td{
+  background:#1b2029;
+}
+
+.status{
+  padding:8px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+  display:inline-block;
+}
+
+.approved{
+  background:rgba(0,230,118,.12);
+  color:var(--green);
+}
+
+.pending{
+  background:rgba(255,230,0,.12);
+  color:var(--yellow);
+}
+
+.draft{
+  background:rgba(255,77,109,.12);
+  color:var(--danger);
+}
+
+/* FORM */
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:30px;
+}
+
+.form-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px;
+}
+
+.form-box h3{
+  margin-bottom:20px;
+}
+
+.input{
+  width:100%;
+  background:#10131a;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:12px;
+  color:white;
+  margin-bottom:16px;
+  outline:none;
+}
+
+textarea.input{
+  min-height:140px;
+  resize:vertical;
+}
+
+.select{
+  width:100%;
+  background:#10131a;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:12px;
+  color:white;
+  margin-bottom:16px;
+}
+
+.save-btn{
+  width:100%;
+  background:linear-gradient(135deg,var(--green2),var(--green));
+  border:none;
+  padding:16px;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  color:black;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+  .sidebar{
+    display:none;
+  }
+
+  .main{
+    margin-left:0;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+  <div class="logo">
+    SUPLEMENTO<span>CERTO</span>
+  </div>
+
+  <div class="menu">
+    <a href="#">📊 Dashboard</a>
+    <a href="#">📝 Artigos</a>
+    <a href="#">🔥 Produtos em Alta</a>
+    <a href="#">💰 Afiliados</a>
+    <a href="#">📈 SEO</a>
+    <a href="#">🛒 Mercado Livre</a>
+    <a href="#">🟠 Shopee</a>
+    <a href="#">🟡 Amazon</a>
+    <a href="#">🔵 Magazine Luiza</a>
+    <a href="#">⚙ Configurações</a>
+  </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+  <!-- TOPBAR -->
+
+  <div class="topbar">
+
+    <div class="search">
+      <input type="text" placeholder="Buscar artigos, produtos...">
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-blue">Importar Produtos</button>
+      <button class="btn btn-green">Novo Artigo</button>
+    </div>
+
+  </div>
+
+  <!-- DASHBOARD -->
+
+  <div class="grid">
+
+    <div class="card green">
+      <small>Cliques Hoje</small>
+      <h2>4.892</h2>
+    </div>
+
+    <div class="card blue">
+      <small>Produtos Publicados</small>
+      <h2>327</h2>
+    </div>
+
+    <div class="card yellow">
+      <small>Conversões</small>
+      <h2>84</h2>
+    </div>
+
+    <div class="card red">
+      <small>Receita Estimada</small>
+      <h2>R$ 1.492</h2>
+    </div>
+
+  </div>
+
+  <!-- POSTS -->
+
+  <h2 class="section-title">Artigos Publicados</h2>
+
+  <table class="posts-table">
+
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Marketplace</th>
+        <th>Status</th>
+        <th>Cliques</th>
+        <th>Conversão</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>Creatina Dark Lab 600g</td>
+        <td>Mercado Livre</td>
+        <td><span class="status approved">Publicado</span></td>
+        <td>2.491</td>
+        <td>8.2%</td>
+      </tr>
+
+      <tr>
+        <td>Whey Growth 1kg</td>
+        <td>Amazon</td>
+        <td><span class="status approved">Publicado</span></td>
+        <td>1.802</td>
+        <td>7.5%</td>
+      </tr>
+
+      <tr>
+        <td>Pré treino Diabo Verde</td>
+        <td>Shopee</td>
+        <td><span class="status pending">Revisão</span></td>
+        <td>812</td>
+        <td>5.1%</td>
+      </tr>
+
+      <tr>
+        <td>Omega 3 Vitafor</td>
+        <td>Magazine Luiza</td>
+        <td><span class="status draft">Rascunho</span></td>
+        <td>0</td>
+        <td>0%</td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+  <!-- FORM -->
+
+  <div class="form-grid">
+
+    <!-- NOVO ARTIGO -->
+
+    <div class="form-box">
+
+      <h3>Novo Artigo SEO</h3>
+
+      <input class="input" type="text" placeholder="Título do artigo">
+
+      <select class="select">
+        <option>Marketplace</option>
+        <option>Mercado Livre</option>
+        <option>Amazon</option>
+        <option>Shopee</option>
+        <option>Magazine Luiza</option>
+      </select>
+
+      <input class="input" type="text" placeholder="Link de afiliado">
+
+      <input class="input" type="text" placeholder="URL da imagem">
+
+      <textarea class="input" placeholder="Descrição SEO do produto..."></textarea>
+
+      <button class="save-btn">
+        PUBLICAR ARTIGO
+      </button>
+
+    </div>
+
+    <!-- SEO -->
+
+    <div class="form-box">
+
+      <h3>SEO Inteligente</h3>
+
+      <input class="input" type="text" placeholder="Palavra-chave principal">
+
+      <input class="input" type="text" placeholder="Título SEO">
+
+      <textarea class="input" placeholder="Meta descrição"></textarea>
+
+      <textarea class="input" placeholder="Prompt IA para gerar review automático"></textarea>
+
+      <button class="save-btn">
+        GERAR REVIEW AUTOMÁTICO
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
